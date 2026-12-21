@@ -226,19 +226,34 @@ tbody tr:hover {
 
 /* Inputs */
 input[type="number"] {
-  width: 82px;
-  padding: 6px 8px;
-  border-radius: 6px;
+  width: 104px;
+  min-height: 42px;
+  padding: 8px 6px 8px 10px;
+  border-radius: 8px;
   border: 1px solid var(--card-border);
-  background: rgba(9, 7, 15, 0.9);
+  background: rgba(9, 7, 15, 0.92);
   color: #ffffff;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  accent-color: var(--gold);
 }
 
 input[type="number"]:focus {
   outline: none;
   border-color: var(--gold);
   box-shadow: var(--glow-gold);
+}
+
+input[type="number"]::-webkit-inner-spin-button {
+  opacity: 0.92;
+  height: 34px;
+  width: 28px;
+  margin-left: 4px;
+  cursor: pointer;
+}
+
+input[type="number"]::-webkit-inner-spin-button:hover {
+  filter: brightness(1.25);
 }
 
 /* Badges de Ingredientes */
