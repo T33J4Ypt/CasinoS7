@@ -3,90 +3,108 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LS Customs - Calculadora de Fabricação</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Carta de Bebidas - Calculadora de Fabricação</title>
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 
-  <div class="container" style="max-width: 680px;">
+  <div class="container">
     <header class="logo-header">
-      <img src="LSC-Header.png" alt="LS Customs" class="site-logo">
+      <div class="brand-badge">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+            <polygon points="6.5 4 17.5 4 21.5 9.5 12 20.5 2.5 9.5" fill="rgba(181,108,255,.18)"/>
+            <polyline points="2.5 9.5 12 9.5 21.5 9.5"/>
+            <polyline points="6.5 4 9.5 9.5 12 20.5 14.5 9.5 17.5 4"/>
+          </svg>
+        </span>
+        <span class="brand-title">Carta de Bebidas</span>
+      </div>
     </header>
 
     <!-- Navegação entre Páginas -->
-    <nav class="nav-tabs">
-      <a href="index.html" class="nav-btn active">Calculadora de Fabricação</a>
-      <a href="precos.html" class="nav-btn">Tabela de Preços</a>
+    <nav class="nav-tabs" aria-label="Navegação principal">
+      <a href="./index.html" class="nav-btn active">Calculadora de Fabricação</a>
+      <a href="./precos.html" class="nav-btn">Tabela de Preços</a>
     </nav>
 
     <div class="actions">
       <button id="btn-limpar" type="button" class="button-secondary">Limpar Tudo</button>
     </div>
 
-    <!-- 1. Tuning -->
-    <div class="table-card">
-      <h2>Tuning</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Produto</th>
-            <th>Qtd.</th>
-            <th>Materiais Necessários</th>
-          </tr>
-        </thead>
-        <tbody id="tabela-tuning"></tbody>
-      </table>
-    </div>
+    <div class="workspace">
+      <main class="catalog">
+        <!-- 1. Cerveja e champanhe -->
+        <section class="table-card">
+          <h2>Cerveja e champanhe</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Bebida</th>
+                <th>Qtd.</th>
+                <th>Ingredientes Necessários</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-cerveja-champanhe"></tbody>
+          </table>
+        </section>
 
-    <!-- 2. Revisão -->
-    <div class="table-card">
-      <h2>Revisão</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Produto</th>
-            <th>Qtd.</th>
-            <th>Materiais Necessários</th>
-          </tr>
-        </thead>
-        <tbody id="tabela-revisao"></tbody>
-      </table>
-    </div>
+        <!-- 2. Destilados -->
+        <section class="table-card">
+          <h2>Destilados</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Bebida</th>
+                <th>Qtd.</th>
+                <th>Ingredientes Necessários</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-destilados"></tbody>
+          </table>
+        </section>
 
-    <!-- 3. Extras -->
-    <div class="table-card">
-      <h2>Extras</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Produto</th>
-            <th>Qtd.</th>
-            <th>Materiais Necessários</th>
-          </tr>
-        </thead>
-        <tbody id="tabela-extras"></tbody>
-      </table>
-    </div>
+        <!-- 3. Cocktails -->
+        <section class="table-card">
+          <h2>Cocktails</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Bebida</th>
+                <th>Qtd.</th>
+                <th>Ingredientes Necessários</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-cocktails"></tbody>
+          </table>
+        </section>
+      </main>
 
-    <!-- Totais de Materiais -->
-    <div class="table-card">
-      <h2>Total de Materiais</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Material</th>
-            <th>Quantidade Total</th>
-          </tr>
-        </thead>
-        <tbody id="tabela-totais">
-          <tr>
-            <td colspan="2" class="empty-msg">Nenhum item selecionado</td>
-          </tr>
-        </tbody>
-      </table>
+      <!-- Totais de Ingredientes (Sidebar) -->
+      <aside class="table-card totals-sidebar" aria-label="Total de Ingredientes">
+        <h2>Total de Ingredientes</h2>
+        <p id="resumo-craft" class="sidebar-note" aria-live="polite">Insere as unidades desejadas em cada bebida.</p>
+        <div class="cost-summary">
+          <span>Custo total estimado</span>
+          <strong id="custo-total">0,00 €</strong>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Ingrediente</th>
+              <th>Qtd. Total</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-totais">
+            <tr>
+              <td colspan="2" class="empty-msg">Nenhuma bebida selecionada</td>
+            </tr>
+          </tbody>
+        </table>
+      </aside>
     </div>
   </div>
 
-  <script src="fabricacao.js"></script>
+  <script src="./fabricacao.js"></script>
 </body>
 </html>
