@@ -47,7 +47,8 @@ function initFabricacao() {
       <tr>
         <td>
           <strong>${r.nome}</strong>
-          <span class="meta-rend">${r.categoria} · Lote: ${r.producao}x · ${formatarEuro(r.custoLote)}</span>
+          <span class="meta-rend">${r.categoria}</span>
+          <span class="meta-rend">Lote ${r.producao}x · ${formatarEuro(r.custoLote)}</span>
         </td>
         <td>
           <div class="qty-stepper">
