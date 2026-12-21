@@ -1,19 +1,19 @@
 const receitas = [
   // Cerveja e champanhe
-  { nome: "Imperial", categoria: "cerveja-champanhe", producao: 2, custoLote: 15360, ingredientes: { "Cerveja à Pressão": 1 } },
-  { nome: "Flute de Champanhe", categoria: "cerveja-champanhe", producao: 4, custoLote: 30720, ingredientes: { "Champanhe": 1 } },
+  { nome: "Imperial", categoria: "Cerveja e champanhe", producao: 2, custoLote: 15360, ingredientes: { "Cerveja à Pressão": 1 } },
+  { nome: "Flute de Champanhe", categoria: "Cerveja e champanhe", producao: 4, custoLote: 30720, ingredientes: { "Champanhe": 1 } },
 
   // Destilados
-  { nome: "Shot de Tequila", categoria: "destilados", producao: 3, custoLote: 38520, ingredientes: { "Sal": 1, "Tequila": 1, "Lima": 1 } },
-  { nome: "Whisky com Gelo", categoria: "destilados", producao: 1, custoLote: 38400, ingredientes: { "Whisky": 1, "Gelo": 1 } },
+  { nome: "Shot de Tequila", categoria: "Destilados", producao: 3, custoLote: 38520, ingredientes: { "Sal": 1, "Tequila": 1, "Lima": 1 } },
+  { nome: "Whisky com Gelo", categoria: "Destilados", producao: 1, custoLote: 38400, ingredientes: { "Whisky": 1, "Gelo": 1 } },
 
   // Cocktails
-  { nome: "Cosmopolitan", categoria: "cocktails", producao: 1, custoLote: 46200, ingredientes: { "Sumo de Arando": 1, "Vodka": 1, "Lima": 1 } },
-  { nome: "Gin Tónico", categoria: "cocktails", producao: 1, custoLote: 46200, ingredientes: { "Água Tónica": 1, "Gin": 1, "Gelo": 1, "Lima": 1 } },
-  { nome: "Mojito", categoria: "cocktails", producao: 1, custoLote: 46320, ingredientes: { "Açúcar": 1, "Rum": 1, "Hortelã": 1, "Lima": 1 } },
-  { nome: "Daiquiri de Morango", categoria: "cocktails", producao: 1, custoLote: 46320, ingredientes: { "Gelo": 1, "Rum": 1, "Morangos": 1, "Lima": 1 } },
-  { nome: "Piña Colada", categoria: "cocktails", producao: 1, custoLote: 61440, ingredientes: { "Sumo de Ananás": 1, "Rum": 1, "Gelo": 1, "Leite de Coco": 1 } },
-  { nome: "Blue Lagoon", categoria: "cocktails", producao: 1, custoLote: 61560, ingredientes: { "Lima": 1, "Gelo": 1, "Vodka": 1, "Licor Blue Curaçau": 1 } }
+  { nome: "Cosmopolitan", categoria: "Cocktails", producao: 1, custoLote: 46200, ingredientes: { "Sumo de Arando": 1, "Vodka": 1, "Lima": 1 } },
+  { nome: "Gin Tónico", categoria: "Cocktails", producao: 1, custoLote: 46200, ingredientes: { "Água Tónica": 1, "Gin": 1, "Gelo": 1, "Lima": 1 } },
+  { nome: "Mojito", categoria: "Cocktails", producao: 1, custoLote: 46320, ingredientes: { "Açúcar": 1, "Rum": 1, "Hortelã": 1, "Lima": 1 } },
+  { nome: "Daiquiri de Morango", categoria: "Cocktails", producao: 1, custoLote: 46320, ingredientes: { "Gelo": 1, "Rum": 1, "Morangos": 1, "Lima": 1 } },
+  { nome: "Piña Colada", categoria: "Cocktails", producao: 1, custoLote: 61440, ingredientes: { "Sumo de Ananás": 1, "Rum": 1, "Gelo": 1, "Leite de Coco": 1 } },
+  { nome: "Blue Lagoon", categoria: "Cocktails", producao: 1, custoLote: 61560, ingredientes: { "Lima": 1, "Gelo": 1, "Vodka": 1, "Licor Blue Curaçau": 1 } }
 ];
 
 const formatarEuro = (centimos) =>
@@ -34,62 +34,54 @@ function syncStepper(input, qtd) {
 }
 
 function initFabricacao() {
-  const corposTabela = {
-    "cerveja-champanhe": document.getElementById("tabela-cerveja-champanhe"),
-    destilados: document.getElementById("tabela-destilados"),
-    cocktails: document.getElementById("tabela-cocktails")
-  };
+  const tbody = document.getElementById("tabela-fabricacao");
   const tabelaTotais = document.getElementById("tabela-totais");
   const resumoCraft = document.getElementById("resumo-craft");
   const custoTotalEl = document.getElementById("custo-total");
   const btnLimpar = document.getElementById("btn-limpar");
+  if (!tbody) return;
 
-  receitas.forEach((r, i) => {
-    const tbody = corposTabela[r.categoria];
-    if (!tbody) return;
+  tbody.innerHTML = receitas
+    .map(
+      (r, i) => `
+      <tr>
+        <td>
+          <strong>${r.nome}</strong>
+          <span class="meta-rend">${r.categoria} · Lote: ${r.producao}x · ${formatarEuro(r.custoLote)}</span>
+        </td>
+        <td>
+          <div class="qty-stepper">
+            <button type="button" class="qty-btn" data-delta="-1" data-index="${i}" aria-label="Diminuir ${r.nome}" disabled>−</button>
+            <input type="number" min="0" max="9999" step="1" inputmode="numeric" value="0" data-index="${i}" class="input-qtd" aria-label="Unidades de ${r.nome}">
+            <button type="button" class="qty-btn" data-delta="1" data-index="${i}" aria-label="Aumentar ${r.nome}">+</button>
+          </div>
+        </td>
+        <td id="res-${i}">-</td>
+      </tr>
+    `
+    )
+    .join("");
 
-    const tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td>
-        <strong>${r.nome}</strong>
-        <span class="meta-rend">Lote: ${r.producao}x · ${formatarEuro(r.custoLote)}</span>
-      </td>
-      <td>
-        <div class="qty-stepper">
-          <button type="button" class="qty-btn" data-delta="-1" data-index="${i}" aria-label="Diminuir ${r.nome}" disabled>−</button>
-          <input type="number" min="0" max="9999" step="1" inputmode="numeric" value="0" data-index="${i}" class="input-qtd" aria-label="Unidades de ${r.nome}">
-          <button type="button" class="qty-btn" data-delta="1" data-index="${i}" aria-label="Aumentar ${r.nome}">+</button>
-        </div>
-      </td>
-      <td id="res-${i}">-</td>
-    `;
-    tbody.appendChild(tr);
+  tbody.addEventListener("click", (e) => {
+    const btn = e.target.closest(".qty-btn");
+    if (!btn) return;
+    const index = Number(btn.dataset.index);
+    const input = tbody.querySelector(`.input-qtd[data-index="${index}"]`);
+    if (!input) return;
+
+    const next = clampQtd(clampQtd(input.value) + Number(btn.dataset.delta));
+    syncStepper(input, next);
+    atualizarLinhaReceita(index, next);
+    atualizarTotais();
   });
 
-  Object.values(corposTabela).forEach((tbody) => {
-    if (!tbody) return;
-
-    tbody.addEventListener("click", (e) => {
-      const btn = e.target.closest(".qty-btn");
-      if (!btn) return;
-      const index = Number(btn.dataset.index);
-      const input = tbody.querySelector(`.input-qtd[data-index="${index}"]`);
-      if (!input) return;
-
-      const next = clampQtd(clampQtd(input.value) + Number(btn.dataset.delta));
-      syncStepper(input, next);
-      atualizarLinhaReceita(index, next);
-      atualizarTotais();
-    });
-
-    tbody.addEventListener("input", (e) => {
-      if (!e.target.classList.contains("input-qtd")) return;
-      const index = Number(e.target.dataset.index);
-      const qtd = clampQtd(e.target.value);
-      if (e.target.value !== "") syncStepper(e.target, qtd);
-      atualizarLinhaReceita(index, qtd);
-      atualizarTotais();
-    });
+  tbody.addEventListener("input", (e) => {
+    if (!e.target.classList.contains("input-qtd")) return;
+    const index = Number(e.target.dataset.index);
+    const qtd = clampQtd(e.target.value);
+    if (e.target.value !== "") syncStepper(e.target, qtd);
+    atualizarLinhaReceita(index, qtd);
+    atualizarTotais();
   });
 
   function atualizarLinhaReceita(index, qtdDesejada) {
@@ -118,7 +110,7 @@ function initFabricacao() {
     let totalLotes = 0;
     let custoTotal = 0;
 
-    document.querySelectorAll(".input-qtd").forEach((input) => {
+    tbody.querySelectorAll(".input-qtd").forEach((input) => {
       const quantidade = clampQtd(input.value);
       if (quantidade <= 0) return;
 
@@ -166,7 +158,7 @@ function initFabricacao() {
 
   if (btnLimpar) {
     btnLimpar.addEventListener("click", () => {
-      document.querySelectorAll(".input-qtd").forEach((input) => {
+      tbody.querySelectorAll(".input-qtd").forEach((input) => {
         syncStepper(input, 0);
       });
       receitas.forEach((_, i) => {
