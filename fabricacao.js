@@ -1,41 +1,33 @@
 const receitas = [
-  // Tuning (10 itens)
-  { nome: "Kit de Pintura", categoria: "tuning", producao: 2, ingredientes: { "Plástico": 4, "Vidro": 2 } },
-  { nome: "Peças de Performance", categoria: "tuning", producao: 1, ingredientes: { "Sucata de metal": 8, "Cobre": 4, "Plástico": 2 } },
-  { nome: "Kit de Reparação", categoria: "tuning", producao: 2, ingredientes: { "Sucata de metal": 8, "Borracha": 4, "Plástico": 3 } },
-  { nome: "Peças Estéticas", categoria: "tuning", producao: 2, ingredientes: { "Plástico": 8, "Sucata de metal": 3 } },
-  { nome: "Kit de Stancer", categoria: "tuning", producao: 1, ingredientes: { "Sucata de metal": 6, "Ferro": 2, "Plástico": 2 } },
-  { nome: "Conjunto de Rodas", categoria: "tuning", producao: 1, ingredientes: { "Borracha": 10, "Sucata de metal": 4, "Plástico": 2 } },
-  { nome: "Controlador de Iluminação", categoria: "tuning", producao: 1, ingredientes: { "Cobre": 5, "Plástico": 5, "Vidro": 1 } },
-  { nome: "Kit de Fumo de Pneus", categoria: "tuning", producao: 1, ingredientes: { "Borracha": 6, "Plástico": 2 } },
-  { nome: "Kit de Extras", categoria: "tuning", producao: 1, ingredientes: { "Plástico": 8, "Sucata de metal": 3 } },
-  { nome: "Pneu à Prova de Bala", categoria: "tuning", producao: 1, ingredientes: { "Borracha": 16, "Ferro": 8, "Plástico": 4 } },
+  // Cerveja e champanhe
+  { nome: "Imperial", categoria: "cerveja-champanhe", producao: 2, custoLote: 15360, ingredientes: { "Cerveja à Pressão": 1 } },
+  { nome: "Flute de Champanhe", categoria: "cerveja-champanhe", producao: 4, custoLote: 30720, ingredientes: { "Champanhe": 1 } },
 
-  // Revisão (9 itens)
-  { nome: "Óleo do Motor", categoria: "revisao", producao: 3, ingredientes: { "Plástico": 2, "Borracha": 1 } },
-  { nome: "Filtro de Ar", categoria: "revisao", producao: 2, ingredientes: { "Plástico": 2, "Borracha": 1 } },
-  { nome: "Vela de Ignição", categoria: "revisao", producao: 4, ingredientes: { "Cobre": 2, "Sucata de metal": 1 } },
-  { nome: "Pneu de Sustituição", categoria: "revisao", producao: 1, ingredientes: { "Borracha": 12, "Plástico": 2 } },
-  { nome: "Embraiagem de Substituição", categoria: "revisao", producao: 1, ingredientes: { "Sucata de metal": 8, "Ferro": 3, "Plástico": 2 } },
-  { nome: "Peças de Suspensão", categoria: "revisao", producao: 1, ingredientes: { "Ferro": 5, "Sucata de metal": 5, "Plástico": 2 } },
-  { nome: "Pastilha de Travão", categoria: "revisao", producao: 1, ingredientes: { "Sucata de metal": 6, "Ferro": 2, "Plástico": 2 } },
-  { nome: "Liquido Refrigerante EV", categoria: "revisao", producao: 2, ingredientes: { "Plástico": 3, "Vidro": 1 } },
-  { nome: "Bateria Elétrica", categoria: "revisao", producao: 1, ingredientes: { "Módulo ECU B+": 1, "Condensador industrial": 1, "Cobre": 4 } },
+  // Destilados
+  { nome: "Shot de Tequila", categoria: "destilados", producao: 3, custoLote: 38520, ingredientes: { "Sal": 1, "Tequila": 1, "Lima": 1 } },
+  { nome: "Whisky com Gelo", categoria: "destilados", producao: 1, custoLote: 38400, ingredientes: { "Whisky": 1, "Gelo": 1 } },
 
-  // Extras (3 itens)
-  { nome: "Caixa de Ferramentas", categoria: "extras", producao: 1, ingredientes: { "Sucata de metal": 8, "Ferro": 3, "Plástico": 2 } },
-  { nome: "Tablet do Mecânico", categoria: "extras", producao: 1, ingredientes: { "Placa de circuito": 1, "Plástico": 4, "Vidro": 2 } },
-  { nome: "Pano de Limpeza", categoria: "extras", producao: 5, ingredientes: { "Rolo de Tecido": 1 } },
-  { nome: "Motor Elétrico", categoria: "extras", producao: 1, ingredientes: { "Bloco de Motor B+": 1, "Placa de circuito": 2, "Cobre": 6 } }
+  // Cocktails
+  { nome: "Cosmopolitan", categoria: "cocktails", producao: 1, custoLote: 46200, ingredientes: { "Sumo de Arando": 1, "Vodka": 1, "Lima": 1 } },
+  { nome: "Gin Tónico", categoria: "cocktails", producao: 1, custoLote: 46200, ingredientes: { "Água Tónica": 1, "Gin": 1, "Gelo": 1, "Lima": 1 } },
+  { nome: "Mojito", categoria: "cocktails", producao: 1, custoLote: 46320, ingredientes: { "Açúcar": 1, "Rum": 1, "Hortelã": 1, "Lima": 1 } },
+  { nome: "Daiquiri de Morango", categoria: "cocktails", producao: 1, custoLote: 46320, ingredientes: { "Gelo": 1, "Rum": 1, "Morangos": 1, "Lima": 1 } },
+  { nome: "Piña Colada", categoria: "cocktails", producao: 1, custoLote: 61440, ingredientes: { "Sumo de Ananás": 1, "Rum": 1, "Gelo": 1, "Leite de Coco": 1 } },
+  { nome: "Blue Lagoon", categoria: "cocktails", producao: 1, custoLote: 61560, ingredientes: { "Lima": 1, "Gelo": 1, "Vodka": 1, "Licor Blue Curaçau": 1 } }
 ];
+
+const formatarEuro = (centimos) =>
+  new Intl.NumberFormat("pt-PT", { style: "currency", currency: "EUR" }).format(centimos / 100);
 
 function initFabricacao() {
   const corposTabela = {
-    tuning: document.getElementById("tabela-tuning"),
-    revisao: document.getElementById("tabela-revisao"),
-    extras: document.getElementById("tabela-extras")
+    "cerveja-champanhe": document.getElementById("tabela-cerveja-champanhe"),
+    destilados: document.getElementById("tabela-destilados"),
+    cocktails: document.getElementById("tabela-cocktails")
   };
   const tabelaTotais = document.getElementById("tabela-totais");
+  const resumoCraft = document.getElementById("resumo-craft");
+  const custoTotalEl = document.getElementById("custo-total");
   const btnLimpar = document.getElementById("btn-limpar");
 
   receitas.forEach((r, i) => {
@@ -44,9 +36,12 @@ function initFabricacao() {
 
     const tr = document.createElement("tr");
     tr.innerHTML = `
-      <td><strong>${r.nome}</strong></td>
       <td>
-        <input type="number" min="0" value="0" data-index="${i}" class="input-qtd">
+        <strong>${r.nome}</strong>
+        <span class="meta-rend">Lote: ${r.producao}x · ${formatarEuro(r.custoLote)}</span>
+      </td>
+      <td>
+        <input type="number" min="0" max="9999" step="1" inputmode="numeric" value="0" data-index="${i}" class="input-qtd" aria-label="Unidades de ${r.nome}">
       </td>
       <td id="res-${i}">-</td>
     `;
@@ -56,12 +51,15 @@ function initFabricacao() {
   Object.values(corposTabela).forEach((tbody) => {
     if (!tbody) return;
     tbody.addEventListener("input", (e) => {
-      if (e.target.classList.contains("input-qtd")) {
-        const index = e.target.dataset.index;
-        const qtd = parseInt(e.target.value, 10) || 0;
-        atualizarLinhaReceita(index, qtd);
-        atualizarTotais();
+      if (!e.target.classList.contains("input-qtd")) return;
+      const index = Number(e.target.dataset.index);
+      const raw = parseInt(e.target.value, 10);
+      const qtd = Number.isFinite(raw) ? Math.min(9999, Math.max(0, raw)) : 0;
+      if (e.target.value !== "" && String(qtd) !== e.target.value) {
+        e.target.value = qtd;
       }
+      atualizarLinhaReceita(index, qtd);
+      atualizarTotais();
     });
   });
 
@@ -86,24 +84,44 @@ function initFabricacao() {
     if (!tabelaTotais) return;
 
     const totais = {};
+    let unidadesPedidas = 0;
+    let unidadesProduzidas = 0;
+    let totalLotes = 0;
+    let custoTotal = 0;
+
     document.querySelectorAll(".input-qtd").forEach((input) => {
-      const quantidade = parseInt(input.value, 10) || 0;
+      const quantidade = Math.min(9999, Math.max(0, parseInt(input.value, 10) || 0));
       if (quantidade <= 0) return;
 
-      const receita = receitas[input.dataset.index];
+      const receita = receitas[Number(input.dataset.index)];
       if (!receita) return;
 
       const lotes = Math.ceil(quantidade / receita.producao);
+      unidadesPedidas += quantidade;
+      unidadesProduzidas += lotes * receita.producao;
+      totalLotes += lotes;
+      custoTotal += lotes * receita.custoLote;
+
       for (const [ingrediente, qtdBase] of Object.entries(receita.ingredientes)) {
         totais[ingrediente] = (totais[ingrediente] || 0) + (lotes * qtdBase);
       }
     });
 
+    if (resumoCraft) {
+      resumoCraft.textContent = unidadesPedidas
+        ? `${unidadesPedidas} un. pedidas · ${totalLotes} ${totalLotes === 1 ? "lote" : "lotes"} (${unidadesProduzidas} produzidas)`
+        : "Insere as unidades desejadas em cada bebida.";
+    }
+
+    if (custoTotalEl) {
+      custoTotalEl.textContent = formatarEuro(custoTotal);
+    }
+
     tabelaTotais.innerHTML = "";
-    const listaTotais = Object.entries(totais).sort((a, b) => a[0].localeCompare(b[0]));
+    const listaTotais = Object.entries(totais).sort((a, b) => a[0].localeCompare(b[0], "pt"));
 
     if (listaTotais.length === 0) {
-      tabelaTotais.innerHTML = '<tr><td colspan="2" class="empty-msg">Nenhum item selecionado</td></tr>';
+      tabelaTotais.innerHTML = '<tr><td colspan="2" class="empty-msg">Nenhuma bebida selecionada</td></tr>';
       return;
     }
 
@@ -111,7 +129,7 @@ function initFabricacao() {
       const tr = document.createElement("tr");
       tr.innerHTML = `
         <td>${ingrediente}</td>
-        <td><strong class="total-highlight">${qtd}</strong></td>
+        <td><strong class="total-highlight">${qtd}x</strong></td>
       `;
       tabelaTotais.appendChild(tr);
     });
