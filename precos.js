@@ -25,6 +25,14 @@ function clampQtd(value) {
   return Math.min(9999, Math.max(0, parsed));
 }
 
+function syncStepper(input, qtd) {
+  input.value = String(qtd);
+  const minus = input.parentElement?.querySelector('[data-delta="-1"]');
+  const plus = input.parentElement?.querySelector('[data-delta="1"]');
+  if (minus) minus.disabled = qtd <= 0;
+  if (plus) plus.disabled = qtd >= 9999;
+}
+
 function initPrecos() {
   const tbody = document.getElementById("tabela-precos");
   const totalUnidadesEl = document.getElementById("total-unidades");
@@ -42,17 +50,21 @@ function initPrecos() {
         </td>
         <td>${formatarEuro(b.precoUnidade)}</td>
         <td>
-          <input
-            type="number"
-            min="0"
-            max="9999"
-            step="1"
-            inputmode="numeric"
-            value="0"
-            data-index="${i}"
-            class="input-qtd-preco"
-            aria-label="Quantidade de ${b.nome}"
-          >
+          <div class="qty-stepper">
+            <button type="button" class="qty-btn" data-delta="-1" data-index="${i}" aria-label="Diminuir ${b.nome}" disabled>−</button>
+            <input
+              type="number"
+              min="0"
+              max="9999"
+              step="1"
+              inputmode="numeric"
+              value="0"
+              data-index="${i}"
+              class="input-qtd-preco"
+              aria-label="Quantidade de ${b.nome}"
+            >
+            <button type="button" class="qty-btn" data-delta="1" data-index="${i}" aria-label="Aumentar ${b.nome}">+</button>
+          </div>
         </td>
         <td><strong id="final-${i}" class="total-highlight">${formatarEuro(0)}</strong></td>
       </tr>
@@ -89,19 +101,29 @@ function initPrecos() {
     }
   }
 
+  tbody.addEventListener("click", (e) => {
+    const btn = e.target.closest(".qty-btn");
+    if (!btn) return;
+    const idx = Number(btn.dataset.index);
+    const input = tbody.querySelector(`.input-qtd-preco[data-index="${idx}"]`);
+    if (!input) return;
+
+    const next = clampQtd(clampQtd(input.value) + Number(btn.dataset.delta));
+    syncStepper(input, next);
+    atualizarCalculo();
+  });
+
   tbody.addEventListener("input", (e) => {
     if (!e.target.classList.contains("input-qtd-preco")) return;
     const qtd = clampQtd(e.target.value);
-    if (e.target.value !== "" && String(qtd) !== e.target.value) {
-      e.target.value = String(qtd);
-    }
+    if (e.target.value !== "") syncStepper(e.target, qtd);
     atualizarCalculo();
   });
 
   if (btnLimpar) {
     btnLimpar.addEventListener("click", () => {
       tbody.querySelectorAll(".input-qtd-preco").forEach((input) => {
-        input.value = "0";
+        syncStepper(input, 0);
       });
       atualizarCalculo();
     });
