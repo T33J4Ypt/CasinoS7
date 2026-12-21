@@ -19,10 +19,10 @@
 
 body {
   background-color: var(--bg-dark);
-  background-image:
+  background-image: 
     radial-gradient(circle at 50% 10%, rgba(181, 108, 255, 0.16), transparent 48%),
     linear-gradient(180deg, rgba(8, 7, 13, 0.84) 0%, rgba(10, 8, 17, 0.94) 100%),
-    url("./image_b4afb8.jpg");
+    url("./CasinoS7.jpeg");
   background-repeat: no-repeat;
   background-position: center center;
   background-attachment: fixed;
@@ -76,6 +76,15 @@ body {
   font-size: 1.25rem;
   color: var(--text-main);
   letter-spacing: 0.4px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 2rem;
+  letter-spacing: 1.5px;
+  margin-bottom: 18px;
+  color: var(--text-main);
+  text-shadow: var(--glow-gold);
 }
 
 h2 {
@@ -256,7 +265,7 @@ input[type="number"]::-webkit-inner-spin-button:hover {
   filter: brightness(1.25);
 }
 
-/* Badges de Ingredientes */
+/* Badges de Ingredientes & Preços */
 .ingredient-badge {
   display: inline-block;
   background: rgba(181, 108, 255, 0.16);
@@ -273,13 +282,62 @@ input[type="number"]::-webkit-inner-spin-button:hover {
   font-size: 1.05rem;
 }
 
+.price-normal {
+  color: var(--text-main);
+}
+
+.price-discount {
+  color: var(--gold);
+  font-weight: 600;
+}
+
 .empty-msg {
   text-align: center;
   color: var(--text-muted);
   padding: 16px;
 }
 
+/* Resumo de Totais */
+.totals-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.total-box {
+  background: rgba(10, 8, 17, 0.85);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+}
+
+.total-box span {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.total-box strong {
+  font-size: 1.35rem;
+  color: var(--text-main);
+}
+
+.total-box.highlight {
+  border-color: var(--gold);
+  box-shadow: var(--glow-gold);
+}
+
+.total-box.highlight strong {
+  color: var(--gold);
+}
+
 @media (max-width: 960px) {
+  body {
+    background-attachment: scroll;
+  }
+
   .workspace {
     grid-template-columns: 1fr;
   }
@@ -290,3 +348,4 @@ input[type="number"]::-webkit-inner-spin-button:hover {
     overflow: visible;
   }
 }
+```[cite: 2, 6]
