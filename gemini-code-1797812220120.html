@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carta de Bebidas - Tabela de Preços</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <div class="container">
+    <header class="logo-header">
+      <div class="brand-badge">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+            <polygon points="6.5 4 17.5 4 21.5 9.5 12 20.5 2.5 9.5" fill="rgba(181,108,255,.18)"/>
+            <polyline points="2.5 9.5 12 9.5 21.5 9.5"/>
+            <polyline points="6.5 4 9.5 9.5 12 20.5 14.5 9.5 17.5 4"/>
+          </svg>
+        </span>
+        <span class="brand-title">Carta de Bebidas</span>
+      </div>
+    </header>
+
+    <!-- Navegação entre Páginas -->
+    <nav class="nav-tabs" aria-label="Navegação principal">
+      <a href="./index.html" class="nav-btn">Calculadora de Fabricação</a>
+      <a href="./precos.html" class="nav-btn active">Tabela de Preços</a>
+    </nav>
+
+    <div class="table-card">
+      <h2>Tabela de Preços</h2>
+      <p class="sidebar-note">Valores em euros. Os preços apresentados correspondem ao preço por unidade.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Bebida</th>
+            <th>Categoria</th>
+            <th>Preço por unidade</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-precos"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="./precos.js"></script>
+</body>
+</html>
