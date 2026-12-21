@@ -19,7 +19,7 @@
 
 body {
   background-color: var(--bg-dark);
-  background-image: 
+  background-image:
     radial-gradient(circle at 50% 10%, rgba(181, 108, 255, 0.16), transparent 48%),
     linear-gradient(180deg, rgba(8, 7, 13, 0.84) 0%, rgba(10, 8, 17, 0.94) 100%),
     url("./CasinoS7.jpeg");
@@ -233,36 +233,63 @@ tbody tr:hover {
   background: rgba(181, 108, 255, 0.08);
 }
 
-/* Inputs */
-input[type="number"] {
-  width: 104px;
-  min-height: 42px;
-  padding: 8px 6px 8px 10px;
-  border-radius: 8px;
-  border: 1px solid var(--card-border);
-  background: rgba(9, 7, 15, 0.92);
-  color: #ffffff;
-  font-size: 1.05rem;
-  font-variant-numeric: tabular-nums;
-  accent-color: var(--gold);
+/* Stepper de Quantidade */
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
-input[type="number"]:focus {
+.qty-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid rgba(185, 176, 203, 0.22);
+  background: rgba(24, 18, 36, 0.92);
+  color: var(--text-main);
+  font-size: 1.25rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.qty-btn:hover:not(:disabled) {
+  background: rgba(181, 108, 255, 0.2);
+  border-color: var(--gold);
+}
+
+.qty-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.qty-stepper input[type="number"] {
+  width: 58px;
+  height: 36px;
+  padding: 0 6px;
+  border-radius: 9px;
+  border: 1px solid rgba(185, 176, 203, 0.25);
+  background: rgba(9, 7, 15, 0.94);
+  color: #ffffff;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.qty-stepper input[type="number"]::-webkit-inner-spin-button,
+.qty-stepper input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.qty-stepper input[type="number"]:focus {
   outline: none;
   border-color: var(--gold);
   box-shadow: var(--glow-gold);
-}
-
-input[type="number"]::-webkit-inner-spin-button {
-  opacity: 0.92;
-  height: 34px;
-  width: 28px;
-  margin-left: 4px;
-  cursor: pointer;
-}
-
-input[type="number"]::-webkit-inner-spin-button:hover {
-  filter: brightness(1.25);
 }
 
 /* Badges de Ingredientes & Preços */
@@ -348,4 +375,4 @@ input[type="number"]::-webkit-inner-spin-button:hover {
     overflow: visible;
   }
 }
-```[cite: 2, 6]
+```[cite: 2, 4, 5, 6, 7, 8, 9, 10]
