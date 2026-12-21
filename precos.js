@@ -1,14 +1,14 @@
 const bebidas = [
-  { nome: "Imperial", categoria: "Cerveja e champanhe", producao: 2, precoUnidade: 1000000 },
-  { nome: "Flute de Champanhe", categoria: "Cerveja e champanhe", producao: 4, precoUnidade: 1000000 },
-  { nome: "Shot de Tequila", categoria: "Destilados", producao: 3, precoUnidade: 1300000 },
-  { nome: "Whisky com Gelo", categoria: "Destilados", producao: 1, precoUnidade: 1800000 },
-  { nome: "Cosmopolitan", categoria: "Cocktails", producao: 1, precoUnidade: 2200000 },
-  { nome: "Gin Tónico", categoria: "Cocktails", producao: 1, precoUnidade: 2200000 },
-  { nome: "Mojito", categoria: "Cocktails", producao: 1, precoUnidade: 2200000 },
-  { nome: "Daiquiri de Morango", categoria: "Cocktails", producao: 1, precoUnidade: 2200000 },
-  { nome: "Piña Colada", categoria: "Cocktails", producao: 1, precoUnidade: 3000000 },
-  { nome: "Blue Lagoon", categoria: "Cocktails", producao: 1, precoUnidade: 3000000 }
+  { nome: "Imperial", categoria: "Cerveja e champanhe", precoUnidade: 1000000 },
+  { nome: "Flute de Champanhe", categoria: "Cerveja e champanhe", precoUnidade: 1000000 },
+  { nome: "Shot de Tequila", categoria: "Destilados", precoUnidade: 1300000 },
+  { nome: "Whisky com Gelo", categoria: "Destilados", precoUnidade: 1800000 },
+  { nome: "Cosmopolitan", categoria: "Cocktails", precoUnidade: 2200000 },
+  { nome: "Gin Tónico", categoria: "Cocktails", precoUnidade: 2200000 },
+  { nome: "Mojito", categoria: "Cocktails", precoUnidade: 2200000 },
+  { nome: "Daiquiri de Morango", categoria: "Cocktails", precoUnidade: 2200000 },
+  { nome: "Piña Colada", categoria: "Cocktails", precoUnidade: 3000000 },
+  { nome: "Blue Lagoon", categoria: "Cocktails", precoUnidade: 3000000 }
 ];
 
 const formatarEuro = (centimos) =>
@@ -19,19 +19,95 @@ const formatarEuro = (centimos) =>
     maximumFractionDigits: 2
   }).format(centimos / 100);
 
+function clampQtd(value) {
+  const parsed = parseInt(value, 10);
+  if (!Number.isFinite(parsed)) return 0;
+  return Math.min(9999, Math.max(0, parsed));
+}
+
 function initPrecos() {
   const tbody = document.getElementById("tabela-precos");
+  const totalUnidadesEl = document.getElementById("total-unidades");
+  const precoTotalFinalEl = document.getElementById("preco-total-final");
+  const resumoPrecosEl = document.getElementById("resumo-precos");
+  const btnLimpar = document.getElementById("btn-limpar-precos");
   if (!tbody) return;
 
   tbody.innerHTML = bebidas
-    .map((b) => `
+    .map((b, i) => `
       <tr>
-        <td><strong>${b.nome}</strong></td>
-        <td>${b.categoria}</td>
-        <td><strong class="total-highlight">${formatarEuro(b.precoUnidade)}</strong></td>
+        <td>
+          <strong>${b.nome}</strong>
+          <span class="meta-rend">${b.categoria}</span>
+        </td>
+        <td>${formatarEuro(b.precoUnidade)}</td>
+        <td>
+          <input
+            type="number"
+            min="0"
+            max="9999"
+            step="1"
+            inputmode="numeric"
+            value="0"
+            data-index="${i}"
+            class="input-qtd-preco"
+            aria-label="Quantidade de ${b.nome}"
+          >
+        </td>
+        <td><strong id="final-${i}" class="total-highlight">${formatarEuro(0)}</strong></td>
       </tr>
     `)
     .join("");
+
+  function atualizarCalculo() {
+    let totalUnidades = 0;
+    let totalFinal = 0;
+    let itensAtivos = 0;
+
+    tbody.querySelectorAll(".input-qtd-preco").forEach((input) => {
+      const idx = Number(input.dataset.index);
+      const bebida = bebidas[idx];
+      if (!bebida) return;
+
+      const qtd = clampQtd(input.value);
+      const subtotal = qtd * bebida.precoUnidade;
+
+      const cell = document.getElementById(`final-${idx}`);
+      if (cell) cell.textContent = formatarEuro(subtotal);
+
+      if (qtd > 0) itensAtivos += 1;
+      totalUnidades += qtd;
+      totalFinal += subtotal;
+    });
+
+    if (totalUnidadesEl) totalUnidadesEl.textContent = String(totalUnidades);
+    if (precoTotalFinalEl) precoTotalFinalEl.textContent = formatarEuro(totalFinal);
+    if (resumoPrecosEl) {
+      resumoPrecosEl.textContent = totalUnidades
+        ? `${itensAtivos} ${itensAtivos === 1 ? "bebida selecionada" : "bebidas selecionadas"}`
+        : "Nenhuma bebida selecionada.";
+    }
+  }
+
+  tbody.addEventListener("input", (e) => {
+    if (!e.target.classList.contains("input-qtd-preco")) return;
+    const qtd = clampQtd(e.target.value);
+    if (e.target.value !== "" && String(qtd) !== e.target.value) {
+      e.target.value = String(qtd);
+    }
+    atualizarCalculo();
+  });
+
+  if (btnLimpar) {
+    btnLimpar.addEventListener("click", () => {
+      tbody.querySelectorAll(".input-qtd-preco").forEach((input) => {
+        input.value = "0";
+      });
+      atualizarCalculo();
+    });
+  }
+
+  atualizarCalculo();
 }
 
 if (document.readyState === "loading") {
