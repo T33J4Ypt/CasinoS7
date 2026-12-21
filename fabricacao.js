@@ -19,6 +19,20 @@ const receitas = [
 const formatarEuro = (centimos) =>
   new Intl.NumberFormat("pt-PT", { style: "currency", currency: "EUR" }).format(centimos / 100);
 
+function clampQtd(value) {
+  const parsed = parseInt(value, 10);
+  if (!Number.isFinite(parsed)) return 0;
+  return Math.min(9999, Math.max(0, parsed));
+}
+
+function syncStepper(input, qtd) {
+  input.value = String(qtd);
+  const minus = input.parentElement?.querySelector('[data-delta="-1"]');
+  const plus = input.parentElement?.querySelector('[data-delta="1"]');
+  if (minus) minus.disabled = qtd <= 0;
+  if (plus) plus.disabled = qtd >= 9999;
+}
+
 function initFabricacao() {
   const corposTabela = {
     "cerveja-champanhe": document.getElementById("tabela-cerveja-champanhe"),
@@ -41,7 +55,11 @@ function initFabricacao() {
         <span class="meta-rend">Lote: ${r.producao}x · ${formatarEuro(r.custoLote)}</span>
       </td>
       <td>
-        <input type="number" min="0" max="9999" step="1" inputmode="numeric" value="0" data-index="${i}" class="input-qtd" aria-label="Unidades de ${r.nome}">
+        <div class="qty-stepper">
+          <button type="button" class="qty-btn" data-delta="-1" data-index="${i}" aria-label="Diminuir ${r.nome}" disabled>−</button>
+          <input type="number" min="0" max="9999" step="1" inputmode="numeric" value="0" data-index="${i}" class="input-qtd" aria-label="Unidades de ${r.nome}">
+          <button type="button" class="qty-btn" data-delta="1" data-index="${i}" aria-label="Aumentar ${r.nome}">+</button>
+        </div>
       </td>
       <td id="res-${i}">-</td>
     `;
@@ -50,14 +68,25 @@ function initFabricacao() {
 
   Object.values(corposTabela).forEach((tbody) => {
     if (!tbody) return;
+
+    tbody.addEventListener("click", (e) => {
+      const btn = e.target.closest(".qty-btn");
+      if (!btn) return;
+      const index = Number(btn.dataset.index);
+      const input = tbody.querySelector(`.input-qtd[data-index="${index}"]`);
+      if (!input) return;
+
+      const next = clampQtd(clampQtd(input.value) + Number(btn.dataset.delta));
+      syncStepper(input, next);
+      atualizarLinhaReceita(index, next);
+      atualizarTotais();
+    });
+
     tbody.addEventListener("input", (e) => {
       if (!e.target.classList.contains("input-qtd")) return;
       const index = Number(e.target.dataset.index);
-      const raw = parseInt(e.target.value, 10);
-      const qtd = Number.isFinite(raw) ? Math.min(9999, Math.max(0, raw)) : 0;
-      if (e.target.value !== "" && String(qtd) !== e.target.value) {
-        e.target.value = qtd;
-      }
+      const qtd = clampQtd(e.target.value);
+      if (e.target.value !== "") syncStepper(e.target, qtd);
       atualizarLinhaReceita(index, qtd);
       atualizarTotais();
     });
@@ -90,7 +119,7 @@ function initFabricacao() {
     let custoTotal = 0;
 
     document.querySelectorAll(".input-qtd").forEach((input) => {
-      const quantidade = Math.min(9999, Math.max(0, parseInt(input.value, 10) || 0));
+      const quantidade = clampQtd(input.value);
       if (quantidade <= 0) return;
 
       const receita = receitas[Number(input.dataset.index)];
@@ -138,7 +167,7 @@ function initFabricacao() {
   if (btnLimpar) {
     btnLimpar.addEventListener("click", () => {
       document.querySelectorAll(".input-qtd").forEach((input) => {
-        input.value = 0;
+        syncStepper(input, 0);
       });
       receitas.forEach((_, i) => {
         const td = document.getElementById(`res-${i}`);
@@ -147,6 +176,8 @@ function initFabricacao() {
       atualizarTotais();
     });
   }
+
+  atualizarTotais();
 }
 
 if (document.readyState === "loading") {
