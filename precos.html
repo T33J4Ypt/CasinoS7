@@ -28,19 +28,41 @@
       <a href="./precos.html" class="nav-btn active">Tabela de Preços</a>
     </nav>
 
-    <div class="table-card">
-      <h2>Tabela de Preços</h2>
-      <p class="sidebar-note">Valores em euros. Os preços apresentados correspondem ao preço por unidade.</p>
-      <table>
-        <thead>
-          <tr>
-            <th>Bebida</th>
-            <th>Categoria</th>
-            <th>Preço por unidade</th>
-          </tr>
-        </thead>
-        <tbody id="tabela-precos"></tbody>
-      </table>
+    <div class="actions">
+      <button id="btn-limpar-precos" type="button" class="button-secondary">Limpar Tudo</button>
+    </div>
+
+    <div class="workspace">
+      <main class="catalog">
+        <section class="table-card">
+          <h2>Tabela de Preços</h2>
+          <p class="sidebar-note">Insere a quantidade de cada bebida para calcular o preço final por item e o total.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Bebida</th>
+                <th>Preço / un.</th>
+                <th>Qtd.</th>
+                <th>Preço Final</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-precos"></tbody>
+          </table>
+        </section>
+      </main>
+
+      <aside class="table-card totals-sidebar" aria-label="Resumo de Preços">
+        <h2>Resumo de Preços</h2>
+        <p id="resumo-precos" class="sidebar-note" aria-live="polite">Nenhuma bebida selecionada.</p>
+        <div class="cost-summary">
+          <span>Total de unidades</span>
+          <strong id="total-unidades">0</strong>
+        </div>
+        <div class="cost-summary">
+          <span>Preço final total</span>
+          <strong id="preco-total-final">0,00 €</strong>
+        </div>
+      </aside>
     </div>
   </div>
 
